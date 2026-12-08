@@ -101,5 +101,56 @@ ax.set_yticks(range(len(corr))); ax.set_yticklabels(corr.columns)
 fig.colorbar(im, shrink=.8); ax.set_title("Correlation heatmap"); fig.tight_layout()
 fig.savefig(OUT+"correlation_heatmap.png"); plt.close(fig)
 
+
+# 6. ALL GRAPHS IN ONE IMAGE ---------------------------------------------
+fig, axs = plt.subplots(2, 4, figsize=(22, 10))
+axs = axs.ravel()
+
+axs[0].hist(df.age, bins=range(df.age.min(), df.age.max()+2), color=C, edgecolor="white", align="left")
+axs[0].set(title="Age distribution", xlabel="Age", ylabel="Students")
+
+axs[1].hist(df.absences, bins=25, color=C, edgecolor="white")
+axs[1].axvline(df.absences.mean(), color=R, ls="--", label=f"Mean = {df.absences.mean():.1f}")
+axs[1].set(title="Absences distribution", xlabel="Days absent", ylabel="Students"); axs[1].legend(frameon=False)
+
+p = df.groupby("studytime").passed.mean()*100
+axs[2].bar(["<2h","2-5h","5-10h",">10h"], p.values, color=C)
+for i, v in enumerate(p.values): axs[2].text(i, v+1, f"{v:.0f}%", ha="center")
+axs[2].set(title="Pass rate by weekly study time", ylabel="% passed", ylim=(0,100))
+
+p = df.groupby("failures").passed.mean()*100
+axs[3].bar(p.index.astype(str), p.values, color=R)
+for i, v in enumerate(p.values): axs[3].text(i, v+1, f"{v:.0f}%", ha="center")
+axs[3].set(title="Pass rate by past failures", xlabel="Past failures", ylabel="% passed", ylim=(0,100))
+
+p = df.groupby(bins, observed=True).passed.mean()*100
+axs[4].bar(p.index.astype(str), p.values, color=C)
+for i, v in enumerate(p.values): axs[4].text(i, v+1, f"{v:.0f}%", ha="center")
+axs[4].set(title="Pass rate by absences", xlabel="Days absent", ylabel="% passed", ylim=(0,100))
+
+axs[5].pie([int(df.passed.sum()), int((1-df.passed).sum())], labels=["Passed","Not passed"],
+           autopct="%1.0f%%", colors=[C, R], startangle=90, wedgeprops={"edgecolor":"white"})
+axs[5].set_title("Overall outcome")
+
+corr = df[num+["passed"]].corr()
+im = axs[6].imshow(corr, cmap="RdBu_r", vmin=-1, vmax=1)
+axs[6].set_xticks(range(len(corr))); axs[6].set_xticklabels(corr.columns, rotation=60, ha="right", fontsize=7)
+axs[6].set_yticks(range(len(corr))); axs[6].set_yticklabels(corr.columns, fontsize=7)
+axs[6].set_title("Correlation heatmap")
+
+axs[7].axis("off")
+axs[7].text(0, 0.95, "Key facts", fontsize=15, weight="bold", va="top")
+axs[7].text(0, 0.82,
+    f"Students: {len(df)}\n"
+    f"Missing values: {int(df.isna().sum().sum())}\n"
+    f"Average age: {df.age.mean():.1f} (max {df.age.max()})\n"
+    f"Average absences: {df.absences.mean():.1f} (max {df.absences.max()})\n"
+    f"Pass rate: {df.passed.mean()*100:.1f}%",
+    fontsize=13, va="top", linespacing=1.9)
+
+fig.suptitle("Student Data Analysis - All Graphs", fontsize=20, weight="bold")
+fig.tight_layout(rect=[0, 0, 1, 0.96])
+fig.savefig(OUT+"all_graphs.png"); plt.close(fig)
+
 df.to_csv("cleaned_student.csv", index=False)
 print("\nSaved charts and cleaned CSV.")

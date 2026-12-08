@@ -6,6 +6,7 @@ Python project that analyses a student dataset (395 students, 31 columns): loads
 - `Student.csv` - raw dataset
 - `cleaned_student.csv` - cleaned dataset
 - `app.py` - analysis script
+- `all_graphs.png` - all graphs combined in one image
 - `age_distribution.png`, `absences_distribution.png`, `passrate_by_studytime.png`, `passrate_by_failures.png`, `passrate_by_absences.png`, `student_passed.png`, `correlation_heatmap.png` - generated graphs
 - `requirements.txt` - dependencies
 
