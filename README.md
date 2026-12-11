@@ -5,7 +5,8 @@ Python project that analyses a student dataset (395 students, 31 columns): loads
 ## Files
 - `Student.csv` - raw dataset
 - `cleaned_student.csv` - cleaned dataset
-- `app.py` - analysis script (cleaning, statistics, graphs)
+- `analysis.py` - analysis script (cleaning, statistics, graphs)
+- `app.py` - Flask web entrypoint for Vercel
 - `dashboard.py` - interactive front-end dashboard (Streamlit)
 - `all_graphs.png` - all graphs combined in one image
 - `age_distribution.png`, `absences_distribution.png`, `passrate_by_studytime.png`, `passrate_by_failures.png`, `passrate_by_absences.png`, `student_passed.png`, `correlation_heatmap.png` - generated graphs
@@ -16,11 +17,15 @@ Python project that analyses a student dataset (395 students, 31 columns): loads
 pip install -r requirements.txt
 
 # 1. Analysis script (prints results, saves graphs)
-python app.py
+python analysis.py
 
 # 2. Interactive dashboard (opens in your browser)
 streamlit run dashboard.py
 ```
+
+The Flask app is deployed through `vercel.json`, which maps all requests to `app.py`.
+It serves the generated charts from the repository and does not run the analysis
+script during deployment.
 
 ## Dashboard Features
 - Sidebar filters: school, sex, age range, wants higher education
