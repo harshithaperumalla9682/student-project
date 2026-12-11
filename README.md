@@ -5,7 +5,8 @@ Python project that analyses a student dataset (395 students, 31 columns): loads
 ## Files
 - `Student.csv` - raw dataset
 - `cleaned_student.csv` - cleaned dataset
-- `app.py` - analysis script
+- `app.py` - analysis script (cleaning, statistics, graphs)
+- `dashboard.py` - interactive front-end dashboard (Streamlit)
 - `all_graphs.png` - all graphs combined in one image
 - `age_distribution.png`, `absences_distribution.png`, `passrate_by_studytime.png`, `passrate_by_failures.png`, `passrate_by_absences.png`, `student_passed.png`, `correlation_heatmap.png` - generated graphs
 - `requirements.txt` - dependencies
@@ -13,8 +14,18 @@ Python project that analyses a student dataset (395 students, 31 columns): loads
 ## Run
 ```bash
 pip install -r requirements.txt
+
+# 1. Analysis script (prints results, saves graphs)
 python app.py
+
+# 2. Interactive dashboard (opens in your browser)
+streamlit run dashboard.py
 ```
+
+## Dashboard Features
+- Sidebar filters: school, sex, age range, wants higher education
+- Summary cards: students, average age, average and maximum absences, pass rate
+- Tabs: Overview charts, pass-rate factors, missing-data check, data table with CSV download
 
 ## Steps
 1. Load the dataset
